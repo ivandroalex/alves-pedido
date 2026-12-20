@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de seguro pelo WhatsApp</title>
+<meta name="claude:search" content="Questionário curto para pedir um seguro a partir de um QR Code, pensado para telemóvel. O cliente escolhe o seguro, responde a poucas perguntas e o pedido completo é enviado pelo WhatsApp, onde depois manda as fotos dos documentos. Visual azul-marinho sobre marfim, em português de Angola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: ecrã único estreito para telemóvel; um passo de cada vez; termina num resumo com o botão do WhatsApp. Azul-marinho sobre marfim, detalhe dourado. */
+:root{--bg:#F6F5F1;--surface:#FFFFFF;--ink:#111C2E;--muted:#5D6674;--line:#E1DED6;--accent:#1D3A5F;--accent-ink:#FFFFFF;--accent-soft:#E7EDF5;--duo:#C9D7EA;--gold:#A8844A;--gold-soft:#F3ECDF;--sage:#2F6B57;--sage-soft:#E5EFEA;--wa:#1FA855;--bad:#B3261E;--display:'Poppins',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--shadow:0 1px 2px rgba(17,28,46,.05),0 10px 28px -18px rgba(17,28,46,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D131C;--surface:#151D29;--ink:#E9EDF3;--muted:#98A3B3;--line:#263142;--accent:#8DB2E3;--accent-ink:#0B1626;--accent-soft:#1A2940;--duo:#2B4163;--gold:#D4B37A;--gold-soft:#2E2619;--sage:#8CCBB3;--sage-soft:#16302A;--wa:#3DCB77;--bad:#FF8A80;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D131C;--surface:#151D29;--ink:#E9EDF3;--muted:#98A3B3;--line:#263142;--accent:#8DB2E3;--accent-ink:#0B1626;--accent-soft:#1A2940;--duo:#2B4163;--gold:#D4B37A;--gold-soft:#2E2619;--sage:#8CCBB3;--sage-soft:#16302A;--wa:#3DCB77;--bad:#FF8A80;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+.top{padding:18px 0 6px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;border:1.5px dashed var(--muted);display:grid;place-items:center;font:700 9px var(--body);letter-spacing:.08em;color:var(--muted);flex:none}
+.bn{flex:1;min-width:0}.bn b{display:block;font:600 16px/1.2 var(--display);letter-spacing:-.01em}
+.bn small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;margin-top:2px}.bn small i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.v1{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);padding:3px 9px;border-radius:99px;flex:none}
+</style>
+<header class="top"><div class="wrap"><div class="brand"><div class="logo" aria-label="Espaço reservado para o logo">LOGO</div><div class="bn"><b>Alves Mediação de Seguros</b><small><i aria-hidden="true"></i>Mediadores de seguros</small></div><span class="v1">Versão 1</span></div></div></header>
+
+<style>
+main{padding:6px 0 40px}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:13px;color:var(--muted)}
+.prog .tr{flex:1;height:5px;border-radius:9px;background:var(--accent-soft);overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+.back{background:none;border:0;padding:4px 0;color:var(--accent);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h1{font:600 27px/1.15 var(--display);letter-spacing:-.025em;margin:16px 0 6px;text-wrap:balance}h1:focus{outline:none}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);margin:0 0 18px;font-size:15px}
+.hs{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;min-height:54px;box-shadow:var(--shadow)}
+.hs:focus-within{border-color:var(--accent)}.hs svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.hs input{flex:1;min-width:0;border:0;outline:0;background:transparent;min-height:50px;font-size:15.5px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}.sec h2{font:600 16px var(--display);margin:0}.sec span{font-size:13px;color:var(--muted)}
+.feat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}.feat::-webkit-scrollbar{display:none}.feat::after{content:"";flex:0 0 4px}
+.fc{scroll-snap-align:start;flex:0 0 72%;max-width:250px;min-width:0;min-height:190px;border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;cursor:pointer;position:relative;overflow:hidden}
+.fc::after{content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;border:18px solid currentColor;opacity:.06}
+.fc .fi{width:50px;height:50px;border-radius:15px;background:var(--surface);display:grid;place-items:center;box-shadow:0 4px 12px -6px rgba(17,28,46,.25)}
+.fc .fi svg{width:32px;height:32px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.fc .w{fill:var(--surface);stroke:none}.fc .d,.fc .k{stroke:none}
+.fc b{display:block;font:600 18px/1.2 var(--display);color:var(--ink)}.fc small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.35}
+.fc em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-weight:700;font-size:13.5px;margin-top:12px}.fc em svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none}
+.f-auto{background:var(--accent-soft);color:var(--accent)}.f-auto .fi svg{stroke:var(--accent)}.f-auto .d{fill:var(--duo)}.f-auto .k{fill:var(--accent)}
+.f-saude{background:var(--sage-soft);color:var(--sage)}.f-saude .fi svg{stroke:var(--sage)}.f-saude .d{fill:var(--sage-soft)}.f-saude .k{fill:var(--sage)}
+.f-at{background:var(--gold-soft);color:var(--gold)}.f-at .fi svg{stroke:var(--gold)}.f-at .d{fill:var(--gold-soft)}.f-at .k{fill:var(--gold)}
+.olist{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:2px 14px;box-shadow:var(--shadow)}
+.oi{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left}.oi:last-child{border-bottom:0}
+.oic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
+.oic svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.oi .d{fill:var(--duo);stroke:none}.oi .k{fill:var(--accent);stroke:none}.oi .w{fill:var(--accent-soft);stroke:none}
+.oi b{display:block;font-weight:600;font-size:15.5px}.oi small{display:block;color:var(--muted);font-size:13px}
+.chev{width:18px;height:18px;margin-left:auto;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nores{padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0 0}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 10px;font-size:12px;color:var(--muted);line-height:1.35}
+.how b{display:block;font:600 18px var(--display);color:var(--gold)}.how strong{display:block;color:var(--ink);font-size:12.5px}
+</style>
+
+<style>
+.f{margin:0 0 16px}.f>label,.f>.lb{display:block;font-weight:600;margin-bottom:6px}
+.inp{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font-size:16px}
+.inp::placeholder{color:var(--muted);opacity:.75}
+.f.bad .inp,.f.bad .kz{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin:6px 0 0}.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.kz{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.kz input{border:0;outline:0;background:transparent;flex:1;min-width:0;min-height:52px;padding:12px 14px;font-size:16px}
+.kz span{display:flex;align-items:center;padding:0 14px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface);cursor:pointer;font-weight:500}
+.opt.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn{min-height:54px;width:100%;padding:12px 20px;border-radius:16px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn.wa{background:var(--wa);color:#fff}.btn.wa svg{width:22px;height:22px;fill:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.mt{margin-top:22px}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.sum div:last-child{border:0}
+.sum dt{color:var(--muted);flex:none}.sum dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.docs{background:var(--gold-soft);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.docs b{display:flex;align-items:center;gap:8px;font:600 15px var(--display);margin-bottom:6px}
+.docs b svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.docs ol{margin:0;padding-left:20px;font-size:14.5px}.docs li{margin:3px 0}.docs li small{color:var(--muted)}
+.docs p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.legal{font-size:12.5px;color:var(--muted);margin:12px 2px 0;text-align:center}
+.done{text-align:center}
+.okc{width:68px;height:68px;border-radius:50%;background:var(--wa);display:grid;place-items:center;margin:18px auto 0}
+.okc svg{width:36px;height:36px;fill:#fff}
+.ref{display:inline-block;margin:6px 0 16px;padding:6px 14px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:600 16px var(--display);letter-spacing:.03em}
+.steps{list-style:none;padding:0;margin:8px 0 20px;text-align:left;display:grid;gap:12px}
+.steps li{display:flex;gap:12px}.steps span{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:600 13px var(--display);flex:none}
+.steps small{display:block;color:var(--muted);font-size:14px}
+.foot{font-size:12.5px;color:var(--muted);text-align:center;margin:26px 0 0}
+</style>
+<main class="wrap" id="app"></main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* Número de WhatsApp da Alves, só dígitos com 244, ex.: '244923000000'. Vazio: o WhatsApp deixa escolher o contacto (útil para testar). */
+const WA_NUM='244945548361';
+const ORIGEM=(location.hash||'').replace('#','')||'directo';
+const IC={
+ car:'<path class="d" d="M5 21.500v-4l2.700-4.700A3 3 0 0 1 10.300 11h11.400a3 3 0 0 1 2.600 1.800L27 17.500v4z"/><path d="M5 21.500v-4l2.700-4.700A3 3 0 0 1 10.300 11h11.400a3 3 0 0 1 2.600 1.800L27 17.500v4z"/><path d="M8.300 16.500h15.400M16 11v5.500"/><circle class="k" cx="10.500" cy="21.500" r="2.800"/><circle class="w" cx="10.500" cy="21.500" r="1"/><circle class="k" cx="21.500" cy="21.500" r="2.800"/><circle class="w" cx="21.500" cy="21.500" r="1"/><path d="M3.500 27.500h25" stroke-dasharray="2.500 2.500"/>',
+ hard:'<path class="d" d="M7 21a9 9 0 0 1 18 0z"/><path d="M7 21a9 9 0 0 1 18 0"/><rect x="4.500" y="21" width="23" height="4" rx="1.500"/><path d="M13.300 12.600V18.500M18.700 12.600V18.500"/><rect class="k" x="14.300" y="9.400" width="3.400" height="2.400" rx=".8"/>',
+ heart:'<path class="d" d="M16 26.500s-9.500-5.400-9.500-12.300A5.200 5.200 0 0 1 16 11a5.200 5.200 0 0 1 9.500 3.200c0 6.900-9.500 12.300-9.500 12.300z"/><path d="M16 26.500s-9.500-5.400-9.500-12.300A5.200 5.200 0 0 1 16 11a5.200 5.200 0 0 1 9.500 3.200c0 6.900-9.500 12.300-9.500 12.300z"/><path d="M3.500 17.500h6l2-3.500 3.200 6.500 2.600-4.500h11.200" stroke-width="1.9"/>',
+ build:'<path class="d" d="M4 27V16l6-4v4l6-4v4l5-3.300V27z"/><path d="M4 27V16l6-4v4l6-4v4l5-3.300V27"/><path d="M21 27V6.500h4.500V27"/><path d="M22.300 4c1-.800 2-.800 3 0"/><rect class="k" x="7" y="19.500" width="3" height="3" rx=".6"/><rect class="k" x="13" y="19.500" width="3" height="3" rx=".6"/><path d="M2.500 27h27"/>',
+ umb:'<path class="d" d="M4 15a12 12 0 0 1 24 0q-2.400-2-4.800 0q-2.400-2-4.800 0q-2.400-2-4.800 0q-2.400-2-4.800 0q-2.400-2-4.800 0z"/><path d="M4 15a12 12 0 0 1 24 0q-2.400-2-4.800 0q-2.400-2-4.800 0q-2.400-2-4.800 0q-2.400-2-4.800 0q-2.400-2-4.800 0z"/><path d="M16 3v.500M16 15v8.500a2.300 2.300 0 0 1-4.600 0"/><circle class="k" cx="22.500" cy="20.500" r="1.900"/><path d="M19.500 27.500a3 3 0 0 1 6 0"/>',
+ cert:'<path class="d" d="M6.500 4.500h13l5 5v17h-18z"/><path d="M6.500 4.500h13l5 5v17h-18z"/><path d="M19.500 4.500v5h5"/><path d="M10 12.500h6M10 16.500h10"/><path d="M17.800 24.500l-1.100 4.300 2.800-1.500 2.800 1.500-1.100-4.300"/><circle class="k" cx="19.500" cy="22" r="3.400"/><circle class="w" cx="19.500" cy="22" r="1.300"/>',
+ leaf:'<path class="d" d="M16 17.500c0-5.200 3.600-8.800 9.200-8.800 0 5.600-3.600 8.800-9.200 8.800z"/><path class="d" d="M16 20c0-4.200-3-7.200-7.600-7.200 0 4.500 3 7.200 7.600 7.200z"/><path d="M16 17.500c0-5.200 3.600-8.800 9.200-8.800 0 5.600-3.600 8.800-9.200 8.800zM16 20c0-4.200-3-7.200-7.600-7.200 0 4.500 3 7.200 7.600 7.200z"/><path d="M16 25V14"/><path d="M5 21.500c2.200 4 6.200 5.500 11 5.500s8.800-1.500 11-5.500"/>'
+};
+const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a.900.900 0 0 0-.7.300 2.800 2.800 0 0 0-.9 2.100 4.900 4.900 0 0 0 1 2.600 11.100 11.100 0 0 0 4.300 3.800c1.600.700 2.200.700 3 .6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .1-1.200c0-.1-.2-.2-.4-.3z"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const BACK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+const SEG=[
+ {id:'auto',n:'Automóvel',d:'Danos próprios ou responsabilidade civil obrigatória',ic:'car',who:'Particular ou empresa',cli:1,cobT:'Que cobertura procura?',cob:[['Danos próprios','Cobre os danos na sua viatura e a terceiros'],['RC obrigatório','O seguro exigido por lei, cobre danos a terceiros']]},
+ {id:'at',n:'Acidentes de trabalho',d:'Inclui doenças profissionais',ic:'hard',who:'Empresa',cli:'Empresa'},
+ {id:'saude',n:'Saúde',d:'Para si ou para os colaboradores da empresa',ic:'heart',who:'Particular ou empresa',cli:1},
+ {id:'multi',n:'Multirriscos',d:'Habitação, fábrica, armazém ou escritório',ic:'build',who:'Particular ou empresa',cli:'auto',cobT:'Que espaço quer proteger?',cob:[['Habitação','A sua casa e o recheio'],['Fábrica','Instalações e equipamento industrial'],['Armazém','Instalações e mercadorias'],['Escritório','Espaço, equipamento e recheio']]},
+ {id:'rc',n:'Responsabilidade civil geral',d:'Danos que possa causar a outras pessoas',ic:'umb',who:'Particular ou empresa',cli:1,cobT:'Que tipo de responsabilidade?',cob:[['RC exploração','Danos a terceiros no decorrer da actividade'],['RC profissional','Erros no exercício da profissão'],['RC patronal','Responsabilidade perante os trabalhadores']]},
+ {id:'caucao',n:'Seguro de caução',d:'Garantias para contratos e concursos',ic:'cert',who:'Empresa',cli:'Empresa'},
+ {id:'vida',n:'Vida',d:'Protecção para si e para a sua família',ic:'leaf',who:'Particular',cli:'Particular'}
+];
+const FEAT=['auto','saude','at'],FCLS={auto:'f-auto',saude:'f-saude',at:'f-at'};
+const KW={auto:'carro viatura automovel mota moto frota veiculo camiao taxi',at:'trabalho trabalhadores funcionarios acidente acidentes empregados',saude:'saude medico hospital doenca clinica colaboradores',multi:'casa habitacao fabrica armazem escritorio loja incendio edificio recheio',rc:'responsabilidade civil terceiros profissional danos patronal',caucao:'caucao garantia concurso contrato obra',vida:'vida familia filhos'};
+/* Documentos: enviados como fotos ou ficheiros na conversa do WhatsApp. Dados: respondidos aqui. */
+const REQ={
+ bi:{l:'BI',k:'doc',h:'frente e verso'},
+ livrete:{l:'Livrete ou Título do Veículo',k:'doc',h:'frente e verso'},
+ alvara:{l:'Alvará',k:'doc',h:'em vigor'},
+ folha:{l:'Folha salarial',k:'doc',h:'PDF ou Excel'},
+ segurados:{l:'Lista das pessoas a segurar',k:'doc',h:'PDF ou Excel'},
+ adjud:{l:'Notificação de adjudicação',k:'doc',h:''},
+ estrutura:{l:'Estrutura organizacional da empresa',k:'doc',h:''},
+ financeiros:{l:'Relatórios financeiros auditados',k:'doc',h:'do último exercício'},
+ valorViat:{l:'Valor da viatura',k:'kz',ph:'Ex.: 8 500 000',hint:'Uma estimativa serve'},
+ valorBem:{l:'Valor do edifício ou do recheio',k:'kz',ph:'Ex.: 45 000 000',hint:'Uma estimativa serve'},
+ local:{l:'Local do risco',k:'txt',ph:'Município, bairro e rua',hint:'Onde fica o espaço a segurar'},
+ seguranca:{l:'Medidas de segurança',k:'chips',o:['CCTV','Combate a incêndio','Alarme','Vigilância','Nenhuma']},
+ limite:{l:'Limite de indemnização pretendido',k:'kz',ph:'Ex.: 50 000 000',hint:'O valor máximo que quer ver coberto'}
+};
+const segOf=id=>SEG.find(x=>x.id===id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const fmtNum=v=>v?Number(v).toLocaleString('pt-PT').replace(/\u00a0|\u202f/g,' '):'';
+function cliOf(){const g=segOf(S.seguro);if(!g)return '';if(g.cli===1)return S.cli;if(g.cli==='auto')return S.cob?(S.cob==='Habitação'?'Particular':'Empresa'):'';return g.cli}
+function reqIds(){const g=S.seguro,c=S.cob,t=cliOf();
+ if(g==='auto'){if(t==='Empresa')return['alvara'];return c==='Danos próprios'?['bi','livrete','valorViat']:['bi','livrete']}
+ if(g==='at')return['alvara','folha'];
+ if(g==='saude')return t==='Empresa'?['alvara','segurados']:['bi'];
+ if(g==='multi')return c==='Habitação'?['bi','valorBem','local']:['alvara','valorBem','local','seguranca'];
+ if(g==='rc')return t==='Empresa'?['alvara','limite','local']:['bi'];
+ if(g==='caucao')return['alvara','adjud','estrutura','financeiros'];
+ if(g==='vida')return['bi'];return[]}
+const dataIds=()=>reqIds().filter(id=>REQ[id].k!=='doc');
+const docIds=()=>reqIds().filter(id=>REQ[id].k==='doc');
+function path(){const g=segOf(S.seguro),p=['home'];if(g){if(g.cob)p.push('cob');if(g.cli===1)p.push('cli');if(dataIds().length)p.push('dados');p.push('nome','resumo')}return p}
+
+/* Validação de nomes, igual ao sistema completo */
+const CONN=new Set(['da','de','do','dos','das','e','di','du','del']);
+const JUNK=/^(teste?|test|asdf|qwerty|nome|cliente|empresa|abc|xxx+|aaa+|n\/a|nada|fulano|ciclano)$/i;
+const VOW=/[aeiouyàáâãäéêèíìîóòôõöúùûü]/i;
+function tidy(s,person){s=String(s||'').trim().replace(/\s+/g,' ');if(!person){if(s&&s===s.toLowerCase())s=s.replace(/(^|[\s(\/-])(\S)/g,(m,a,b)=>a+b.toUpperCase());return s.replace(/\b(sa|s\.a\.?)$/i,'SA').replace(/\blda\.?$/i,'Lda.')}
+ return s.split(' ').map(w=>{const lw=w.toLowerCase();if(CONN.has(lw))return lw;if(w===lw||w===w.toUpperCase())return lw.replace(/(^|[-'])(\S)/g,(m,a,b)=>a+b.toUpperCase());return w}).join(' ')}
+function vPessoa(v){const s=tidy(v);if(!s)return 'Escreva o nome completo.';if(/\d/.test(s))return 'O nome não pode ter números.';
+ if(/[^A-Za-zÀ-ÖØ-öø-ÿ' -]/.test(s))return 'Use só letras, espaços, hífen ou apóstrofo.';
+ const main=s.split(' ').filter(w=>!CONN.has(w.toLowerCase()));if(main.length<2)return 'Escreva pelo menos o primeiro nome e o apelido.';
+ for(const w of main){const L=w.replace(/['-]/g,'');if(L.length<2)return 'Escreva os nomes por extenso, sem iniciais.';if(/(.)\1\1/i.test(L)||!VOW.test(L)||JUNK.test(L))return 'Este nome não parece válido. Confirme se está escrito como no documento.'}return ''}
+function vEmpresa(v){const s=tidy(v);if(!s)return 'Escreva o nome da empresa.';if(/[^0-9A-Za-zÀ-ÖØ-öø-ÿ&.,'()\/ -]/.test(s))return 'O nome tem caracteres que não são aceites.';
+ const L=s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,'');if(L.length<3)return 'Escreva o nome completo da empresa, como no alvará.';
+ if(/(.)\1\1\1/i.test(s.replace(/\s/g,''))||JUNK.test(s)||!VOW.test(L))return 'Este nome não parece válido. Confirme como está no alvará.';return ''}
+
+const fresh=()=>({step:'home',seguro:'',cob:'',cli:'',vals:{},nome:'',contacto:'',ref:''});
+let S=fresh(),ERR={},HS='',focusH=false;
+
+function valTxt(id){const v=S.vals[id],k=REQ[id].k;if(k==='kz')return v?fmtNum(v)+' Kz':'';if(k==='chips')return (v||[]).join(', ');return v||''}
+const ramo=()=>[segOf(S.seguro).n,S.cob].filter(Boolean).join(' · ');
+function message(){const emp=cliOf()==='Empresa',L=[];
+ L.push('*Novo pedido de seguro*');L.push(`Ref.: ${S.ref}`);L.push('');
+ L.push(`*Seguro:* ${ramo()}`);L.push(`*Cliente:* ${cliOf()}`);
+ if(emp){L.push(`*Empresa:* ${S.nome}`);L.push(`*Contacto:* ${S.contacto}`)}else L.push(`*Nome:* ${S.nome}`);
+ dataIds().forEach(id=>L.push(`*${REQ[id].l}:* ${valTxt(id)}`));
+ const d=docIds();if(d.length){L.push('');L.push('*Documentos que vou enviar nesta conversa:*');d.forEach((id,i)=>L.push(`${i+1}. ${REQ[id].l}${REQ[id].h?' ('+REQ[id].h+')':''}`))}
+ L.push('');L.push(`Origem: QR Code (${ORIGEM})`);
+ return L.join('\n')}
+const waLink=()=>`https://wa.me/${WA_NUM}?text=${encodeURIComponent(message())}`;
+
+const oRow=g=>`<button type="button" class="oi" data-act="seg" data-v="${g.id}"><span class="oic"><svg viewBox="0 0 32 32" aria-hidden="true">${IC[g.ic]}</svg></span><span><b>${g.n}</b><small>${g.who}</small></span>${CHEV}</button>`;
+function hsResults(){const q=norm(HS.trim());if(!q)return '';const ws=q.split(/\s+/);
+ const hit=SEG.filter(g=>ws.every(w=>norm(g.n+' '+g.d+' '+KW[g.id]).includes(w)));
+ return hit.length?`<div class="sec"><h2>Resultados</h2><span>${hit.length} ${hit.length===1?'seguro':'seguros'}</span></div><div class="olist">${hit.map(oRow).join('')}</div>`:`<div class="olist"><p class="nores">Não encontrámos "${esc(HS.trim())}". Escolha na lista abaixo.</p></div>`}
+const field=(k,label,inner,hint)=>`<div class="f${ERR[k]?' bad':''}"><label for="${k}">${label}</label>${inner}${ERR[k]?`<p class="err" role="alert">${ERR[k]}</p>`:hint?`<p class="hint">${hint}</p>`:''}</div>`;
+const pick=(act,v,t,s)=>`<button type="button" class="oi" data-act="${act}" data-v="${v}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${CHEV}</button>`;
+
+const STEP={
+ home:()=>{const q=HS.trim(),res=hsResults(),hide=q&&res.includes('class="oi"');
+  return `<h1 id="h" tabindex="-1">Olá. Que seguro<br>procura <span>hoje?</span></h1><p class="lead">Responda a poucas perguntas. No fim, o pedido segue para o WhatsApp da Alves.</p>
+<div class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="hsq" type="search" placeholder="Ex.: carro, casa, trabalhadores" aria-label="Procurar seguro" value="${esc(HS)}" autocomplete="off"></div>
+<div id="hres">${res}</div><div id="hmain"${hide?' hidden':''}>
+<div class="sec"><h2>Mais procurados</h2><span>Deslize para ver mais</span></div>
+<div class="feat">${FEAT.map(segOf).map(g=>`<button type="button" class="fc ${FCLS[g.id]}" data-act="seg" data-v="${g.id}"><span class="fi"><svg viewBox="0 0 32 32" aria-hidden="true">${IC[g.ic]}</svg></span><span><b>${g.n}</b><small>${g.d}</small><em>Começar ${ARW}</em></span></button>`).join('')}</div>
+<div class="sec"><h2>Outros seguros</h2></div><div class="olist">${SEG.filter(g=>!FEAT.includes(g.id)).map(oRow).join('')}</div>
+<div class="how"><div><b>1</b><strong>Escolha</strong>o seguro</div><div><b>2</b><strong>Responda</strong>a poucas perguntas</div><div><b>3</b><strong>Envie</strong>pelo WhatsApp</div></div></div>`},
+ cob:()=>{const g=segOf(S.seguro);return `<h1 id="h" tabindex="-1">${g.cobT}</h1><p class="lead">${g.n}</p><div class="olist">${g.cob.map(o=>pick('cob',o[0],o[0],o[1])).join('')}</div>`},
+ cli:()=>`<h1 id="h" tabindex="-1">Para quem é o seguro?</h1><p class="lead">${esc(ramo())}</p><div class="olist">${pick('cli','Particular','Particular','Em nome de uma pessoa')}${pick('cli','Empresa','Empresa','Em nome de uma empresa, com alvará')}</div>`,
+ dados:()=>`<h1 id="h" tabindex="-1">Alguns dados</h1><p class="lead">${esc(ramo())} · ${esc(cliOf())}</p>
+${dataIds().map(id=>{const q=REQ[id],v=S.vals[id];
+  if(q.k==='kz')return field('v-'+id,q.l,`<div class="kz"><input id="v-${id}" data-v="${id}" inputmode="numeric" placeholder="${q.ph}" value="${fmtNum(v)}"><span>Kz</span></div>`,q.hint);
+  if(q.k==='txt')return field('v-'+id,q.l,`<input class="inp" id="v-${id}" data-v="${id}" placeholder="${q.ph}" value="${esc(v||'')}">`,q.hint);
+  return `<div class="f${ERR['v-'+id]?' bad':''}"><span class="lb">${q.l}</span><div class="opts" role="group" aria-label="${q.l}">${q.o.map(o=>{const on=(v||[]).includes(o);return `<button type="button" class="opt${on?' on':''}" data-act="chip" data-id="${id}" data-v="${o}" aria-pressed="${on}">${o}</button>`}).join('')}</div>${ERR['v-'+id]?`<p class="err" role="alert">${ERR['v-'+id]}</p>`:'<p class="hint">Escolha as que existem no local</p>'}</div>`}).join('')}
+<button type="button" class="btn mt" data-act="next" id="next">Continuar</button>`,
+ nome:()=>{const emp=cliOf()==='Empresa';return `<h1 id="h" tabindex="-1">${emp?'Dados da empresa':'Como se chama?'}</h1><p class="lead">${emp?'Escreva o nome tal como está no alvará.':'Escreva o nome tal como está no BI.'} O seu telemóvel não é preciso: a equipa vê-o no WhatsApp.</p>
+${emp?field('nome','Nome da empresa',`<input class="inp" id="nome" data-k="nome" autocomplete="organization" placeholder="Ex.: Construções Quissama, Lda." value="${esc(S.nome)}">`,'Inclua a forma jurídica, por exemplo Lda. ou SA.')+field('contacto','Pessoa de contacto',`<input class="inp" id="contacto" data-k="contacto" autocomplete="name" autocapitalize="words" placeholder="Ex.: Helena Quissama" value="${esc(S.contacto)}">`):field('nome','Nome completo',`<input class="inp" id="nome" data-k="nome" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria da Silva Gomes" value="${esc(S.nome)}">`)}
+<button type="button" class="btn mt" data-act="next" id="next">Ver resumo</button>`},
+ resumo:()=>{const emp=cliOf()==='Empresa',rows=[['Seguro',ramo()],['Cliente',cliOf()],...(emp?[['Empresa',S.nome],['Contacto',S.contacto]]:[['Nome',S.nome]]),...dataIds().map(id=>[REQ[id].l,valTxt(id)])],d=docIds();
+  return `<h1 id="h" tabindex="-1">Confirme e envie</h1><p class="lead">Ao tocar no botão, o WhatsApp abre com o pedido já escrito. Só tem de enviar.</p>
+<dl class="sum">${rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+${d.length?`<div class="docs"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="6" width="17" height="13" rx="2.500"/><circle cx="12" cy="12.500" r="3.200"/><path d="M9 6l1.200-2h3.600L15 6"/></svg>Tenha à mão para enviar a seguir</b><ol>${d.map(id=>`<li>${esc(REQ[id].l)}${REQ[id].h?` <small>(${esc(REQ[id].h)})</small>`:''}</li>`).join('')}</ol><p>Envie-os como fotos ou ficheiros na mesma conversa do WhatsApp.</p></div>`:''}
+<a class="btn wa" id="send" href="${waLink()}" target="_blank" rel="noopener" data-act="sent">${WAI}Enviar pelo WhatsApp</a>
+<p class="legal">Ao enviar, autoriza a Alves Mediação de Seguros a usar estes dados para preparar a sua proposta.</p>`},
+ fim:()=>{const d=docIds();return `<div class="done"><div class="okc">${WAI}</div><h1 id="h" tabindex="-1">Quase feito</h1><p class="lead" style="margin:0">O seu pedido</p><div class="ref">${esc(S.ref)}</div>
+<ol class="steps"><li><span>1</span><div><b>Toque em enviar no WhatsApp</b><small>A mensagem já está escrita.</small></div></li>${d.length?`<li><span>2</span><div><b>Envie os documentos na mesma conversa</b><small>${esc(d.map(id=>REQ[id].l).join(', '))}</small></div></li>`:''}<li><span>${d.length?3:2}</span><div><b>Aguarde a proposta</b><small>A equipa da Alves responde pelo WhatsApp.</small></div></li></ol>
+<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${WAI}Abrir o WhatsApp de novo</a>
+<button type="button" class="btn ghost mt" data-act="restart">Fazer outro pedido</button></div>`}
+};
+
+function render(){const p=path(),i=p.indexOf(S.step),showProg=S.step!=='home'&&S.step!=='fim';
+ $('#app').innerHTML=(showProg?`<div class="prog"><button type="button" class="back" data-act="back">${BACK}Voltar</button><div class="tr"><i style="width:${(i)/(p.length-1)*100}%"></i></div><span>${i} de ${p.length-1}</span></div>`:'')+STEP[S.step]()+(S.step==='home'?'<p class="foot">Alves Mediação de Seguros · Pedidos por QR Code</p>':'');
+ if(focusH){focusH=false;const h=$('#h');if(h)h.focus({preventScroll:true});window.scrollTo(0,0)}}
+function go(d){const p=path(),i=p.indexOf(S.step)+d;if(i>=0&&i<p.length){S.step=p[i];ERR={};focusH=true}}
+function validate(){const e={};
+ if(S.step==='dados')dataIds().forEach(id=>{const v=S.vals[id];if(REQ[id].k==='chips'?!(v||[]).length:!String(v||'').trim())e['v-'+id]=REQ[id].k==='chips'?'Escolha pelo menos uma opção.':'Preencha este campo.'});
+ if(S.step==='nome'){const emp=cliOf()==='Empresa';S.nome=tidy(S.nome,!emp);S.contacto=tidy(S.contacto,true);const a=emp?vEmpresa(S.nome):vPessoa(S.nome);if(a)e.nome=a;if(emp){const b=vPessoa(S.contacto);if(b)e.contacto=b}}
+ return e}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==='sent'){setTimeout(()=>{S.step='fim';focusH=true;render()},400);return}
+ if(a==='seg'){if(S.seguro!==v){S.cob='';S.cli='';S.vals={}}S.seguro=v;HS='';S.step='home';go(1)}
+ else if(a==='cob'){if(S.cob!==v)S.vals={};S.cob=v;go(1)}
+ else if(a==='cli'){if(S.cli!==v)S.vals={};S.cli=v;go(1)}
+ else if(a==='back')go(-1);
+ else if(a==='next'){ERR=validate();if(Object.keys(ERR).length){render();const k=Object.keys(ERR)[0],el=document.getElementById(k)||document.querySelector('.f.bad .opt');if(el)el.focus();return}
+  if(path()[path().indexOf(S.step)+1]==='resumo'&&!S.ref)S.ref='AM-'+String(Math.floor(1000+Math.random()*9000));go(1)}
+ else if(a==='chip'){const id=b.dataset.id,c=S.vals[id]||[];let nx;if(v==='Nenhuma')nx=c.includes(v)?[]:['Nenhuma'];else{nx=c.filter(z=>z!=='Nenhuma');nx=nx.includes(v)?nx.filter(z=>z!==v):nx.concat(v)}S.vals[id]=nx;delete ERR['v-'+id]}
+ else if(a==='restart'){S=fresh();ERR={};HS='';focusH=true}
+ else return;
+ render()});
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset||{};
+ if(t.id==='hsq'){HS=t.value;const r=$('#hres');r.innerHTML=hsResults();$('#hmain').hidden=!!HS.trim()&&r.innerHTML.includes('class="oi"');return}
+ if(d.v){let v=t.value;if(REQ[d.v].k==='kz'){v=v.replace(/\D/g,'').slice(0,13);t.value=fmtNum(v)}S.vals[d.v]=v;clr(t,'v-'+d.v);return}
+ if(d.k){S[d.k]=t.value;clr(t,d.k)}});
+function clr(t,k){if(!ERR[k])return;delete ERR[k];const f=t.closest('.f');if(f){f.classList.remove('bad');const p=f.querySelector('.err');if(p)p.remove()}}
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.k){const emp=cliOf()==='Empresa';S[t.dataset.k]=tidy(t.value,t.dataset.k==='contacto'||!emp);t.value=S[t.dataset.k]}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('#app input:not(#hsq)')){ev.preventDefault();const n=$('#next');if(n)n.click()}});
+render();
+})();
+</script>
+</body>
+</html>
