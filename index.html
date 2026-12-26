@@ -68,7 +68,7 @@ h1 span{color:var(--gold)}
 </style>
 
 <style>
-.f{margin:0 0 16px}.f>label,.f>.lb{display:block;font-weight:600;margin-bottom:6px}
+.f{margin:0 0 16px}.opc{font-weight:400;color:var(--muted);font-size:14px}.f>label,.f>.lb{display:block;font-weight:600;margin-bottom:6px}
 .inp{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);font-size:16px}
 .inp::placeholder{color:var(--muted);opacity:.75}
 .f.bad .inp,.f.bad .kz{border-color:var(--bad)}
@@ -180,7 +180,12 @@ function vEmpresa(v){const s=tidy(v);if(!s)return 'Escreva o nome da empresa.';i
  const L=s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,'');if(L.length<3)return 'Escreva o nome completo da empresa, como no alvará.';
  if(/(.)\1\1\1/i.test(s.replace(/\s/g,''))||JUNK.test(s)||!VOW.test(L))return 'Este nome não parece válido. Confirme como está no alvará.';return ''}
 
-const fresh=()=>({step:'home',seguro:'',cob:'',cli:'',vals:{},nome:'',contacto:'',ref:''});
+/* Contactos: telemóvel angolano (9 dígitos, aceita +244) e email simples */
+const digs=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('244'))d=d.slice(3);return d};
+const fmtTel=v=>{const d=digs(v);return d.length===9?d.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):String(v||'').trim()};
+function vTel(v,req){const d=digs(v);if(!d)return req?'Escreva o número de telemóvel.':'';if(d.length!==9||!/^[92]/.test(d))return 'Escreva um número angolano com 9 dígitos, por exemplo 923 456 789.';if(/^(\d)\1{8}$/.test(d))return 'Este número não parece válido.';return ''}
+function vEmail(v){const s=String(v||'').trim();if(!s)return '';return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)?'':'Escreva um email válido, por exemplo nome@empresa.co.ao.'}
+const fresh=()=>({step:'home',seguro:'',cob:'',cli:'',vals:{},nome:'',contacto:'',tel:'',tel2:'',email:'',ref:''});
 let S=fresh(),ERR={},HS='',focusH=false;
 
 function valTxt(id){const v=S.vals[id],k=REQ[id].k;if(k==='kz')return v?fmtNum(v)+' Kz':'';if(k==='chips')return (v||[]).join(', ');return v||''}
@@ -188,7 +193,8 @@ const ramo=()=>[segOf(S.seguro).n,S.cob].filter(Boolean).join(' · ');
 function message(){const emp=cliOf()==='Empresa',L=[];
  L.push('*Novo pedido de seguro*');L.push(`Ref.: ${S.ref}`);L.push('');
  L.push(`*Seguro:* ${ramo()}`);L.push(`*Cliente:* ${cliOf()}`);
- if(emp){L.push(`*Empresa:* ${S.nome}`);L.push(`*Contacto:* ${S.contacto}`)}else L.push(`*Nome:* ${S.nome}`);
+ if(emp){L.push(`*Empresa:* ${S.nome}`);L.push(`*Contacto:* ${S.contacto}`);L.push(`*Telemóvel (WhatsApp):* ${S.tel}`)}else L.push(`*Nome:* ${S.nome}`);
+ if(S.tel2)L.push(`*Número alternativo:* ${S.tel2}`);if(S.email)L.push(`*Email${emp?' da empresa':''}:* ${S.email}`);
  dataIds().forEach(id=>L.push(`*${REQ[id].l}:* ${valTxt(id)}`));
  const d=docIds();if(d.length){L.push('');L.push('*Documentos que vou enviar nesta conversa:*');d.forEach((id,i)=>L.push(`${i+1}. ${REQ[id].l}${REQ[id].h?' ('+REQ[id].h+')':''}`))}
  L.push('');L.push(`Origem: QR Code (${ORIGEM})`);
@@ -219,10 +225,13 @@ ${dataIds().map(id=>{const q=REQ[id],v=S.vals[id];
   if(q.k==='txt')return field('v-'+id,q.l,`<input class="inp" id="v-${id}" data-v="${id}" placeholder="${q.ph}" value="${esc(v||'')}">`,q.hint);
   return `<div class="f${ERR['v-'+id]?' bad':''}"><span class="lb">${q.l}</span><div class="opts" role="group" aria-label="${q.l}">${q.o.map(o=>{const on=(v||[]).includes(o);return `<button type="button" class="opt${on?' on':''}" data-act="chip" data-id="${id}" data-v="${o}" aria-pressed="${on}">${o}</button>`}).join('')}</div>${ERR['v-'+id]?`<p class="err" role="alert">${ERR['v-'+id]}</p>`:'<p class="hint">Escolha as que existem no local</p>'}</div>`}).join('')}
 <button type="button" class="btn mt" data-act="next" id="next">Continuar</button>`,
- nome:()=>{const emp=cliOf()==='Empresa';return `<h1 id="h" tabindex="-1">${emp?'Dados da empresa':'Como se chama?'}</h1><p class="lead">${emp?'Escreva o nome tal como está no alvará.':'Escreva o nome tal como está no BI.'} O seu telemóvel não é preciso: a equipa vê-o no WhatsApp.</p>
+ nome:()=>{const emp=cliOf()==='Empresa';return `<h1 id="h" tabindex="-1">${emp?'Dados da empresa':'Os seus dados'}</h1><p class="lead">${emp?'Escreva o nome tal como está no alvará e os contactos da pessoa responsável.':'Escreva o nome tal como está no BI. O número de WhatsApp de onde envia já chega à equipa.'}</p>
 ${emp?field('nome','Nome da empresa',`<input class="inp" id="nome" data-k="nome" autocomplete="organization" placeholder="Ex.: Construções Quissama, Lda." value="${esc(S.nome)}">`,'Inclua a forma jurídica, por exemplo Lda. ou SA.')+field('contacto','Pessoa de contacto',`<input class="inp" id="contacto" data-k="contacto" autocomplete="name" autocapitalize="words" placeholder="Ex.: Helena Quissama" value="${esc(S.contacto)}">`):field('nome','Nome completo',`<input class="inp" id="nome" data-k="nome" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria da Silva Gomes" value="${esc(S.nome)}">`)}
+${emp?field('tel','Telemóvel com WhatsApp da pessoa de contacto',`<input class="inp" id="tel" data-k="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: 923 456 789" value="${esc(S.tel)}">`):''}
+${field('tel2','Número alternativo <span class="opc">(opcional)</span>',`<input class="inp" id="tel2" data-k="tel2" type="tel" inputmode="tel" placeholder="Ex.: 912 345 678" value="${esc(S.tel2)}">`)}
+${field('email',(emp?'Email da empresa':'Email')+' <span class="opc">(opcional)</span>',`<input class="inp" id="email" data-k="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="${emp?'Ex.: geral@empresa.co.ao':'Ex.: maria@gmail.com'}" value="${esc(S.email)}">`)}
 <button type="button" class="btn mt" data-act="next" id="next">Ver resumo</button>`},
- resumo:()=>{const emp=cliOf()==='Empresa',rows=[['Seguro',ramo()],['Cliente',cliOf()],...(emp?[['Empresa',S.nome],['Contacto',S.contacto]]:[['Nome',S.nome]]),...dataIds().map(id=>[REQ[id].l,valTxt(id)])],d=docIds();
+ resumo:()=>{const emp=cliOf()==='Empresa',rows=[['Seguro',ramo()],['Cliente',cliOf()],...(emp?[['Empresa',S.nome],['Contacto',S.contacto],['Telemóvel (WhatsApp)',S.tel]]:[['Nome',S.nome]]),...(S.tel2?[['Número alternativo',S.tel2]]:[]),...(S.email?[[emp?'Email da empresa':'Email',S.email]]:[]),...dataIds().map(id=>[REQ[id].l,valTxt(id)])],d=docIds();
   return `<h1 id="h" tabindex="-1">Confirme e envie</h1><p class="lead">Ao tocar no botão, o WhatsApp abre com o pedido já escrito. Só tem de enviar.</p>
 <dl class="sum">${rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
 ${d.length?`<div class="docs"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="6" width="17" height="13" rx="2.500"/><circle cx="12" cy="12.500" r="3.200"/><path d="M9 6l1.200-2h3.600L15 6"/></svg>Tenha à mão para enviar a seguir</b><ol>${d.map(id=>`<li>${esc(REQ[id].l)}${REQ[id].h?` <small>(${esc(REQ[id].h)})</small>`:''}</li>`).join('')}</ol><p>Envie-os como fotos ou ficheiros na mesma conversa do WhatsApp.</p></div>`:''}
@@ -240,7 +249,8 @@ function render(){const p=path(),i=p.indexOf(S.step),showProg=S.step!=='home'&&S
 function go(d){const p=path(),i=p.indexOf(S.step)+d;if(i>=0&&i<p.length){S.step=p[i];ERR={};focusH=true}}
 function validate(){const e={};
  if(S.step==='dados')dataIds().forEach(id=>{const v=S.vals[id];if(REQ[id].k==='chips'?!(v||[]).length:!String(v||'').trim())e['v-'+id]=REQ[id].k==='chips'?'Escolha pelo menos uma opção.':'Preencha este campo.'});
- if(S.step==='nome'){const emp=cliOf()==='Empresa';S.nome=tidy(S.nome,!emp);S.contacto=tidy(S.contacto,true);const a=emp?vEmpresa(S.nome):vPessoa(S.nome);if(a)e.nome=a;if(emp){const b=vPessoa(S.contacto);if(b)e.contacto=b}}
+ if(S.step==='nome'){const emp=cliOf()==='Empresa';S.nome=tidy(S.nome,!emp);S.contacto=tidy(S.contacto,true);const a=emp?vEmpresa(S.nome):vPessoa(S.nome);if(a)e.nome=a;if(emp){const b=vPessoa(S.contacto);if(b)e.contacto=b;const t=vTel(S.tel,true);if(t)e.tel=t}
+  const t2=vTel(S.tel2,false);if(t2)e.tel2=t2;else if(S.tel2&&digs(S.tel2)===digs(S.tel))e.tel2='Este número é igual ao principal.';S.tel=fmtTel(S.tel);S.tel2=fmtTel(S.tel2);S.email=String(S.email||'').trim().toLowerCase();const m=vEmail(S.email);if(m)e.email=m}
  return e}
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
@@ -260,7 +270,7 @@ document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset||{};
  if(d.v){let v=t.value;if(REQ[d.v].k==='kz'){v=v.replace(/\D/g,'').slice(0,13);t.value=fmtNum(v)}S.vals[d.v]=v;clr(t,'v-'+d.v);return}
  if(d.k){S[d.k]=t.value;clr(t,d.k)}});
 function clr(t,k){if(!ERR[k])return;delete ERR[k];const f=t.closest('.f');if(f){f.classList.remove('bad');const p=f.querySelector('.err');if(p)p.remove()}}
-document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.k){const emp=cliOf()==='Empresa';S[t.dataset.k]=tidy(t.value,t.dataset.k==='contacto'||!emp);t.value=S[t.dataset.k]}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.k){const k=t.dataset.k;if(k==='tel'||k==='tel2'){S[k]=fmtTel(t.value);t.value=S[k];return}if(k==='email'){S.email=t.value.trim().toLowerCase();t.value=S.email;return}const emp=cliOf()==='Empresa';S[t.dataset.k]=tidy(t.value,t.dataset.k==='contacto'||!emp);t.value=S[t.dataset.k]}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('#app input:not(#hsq)')){ev.preventDefault();const n=$('#next');if(n)n.click()}});
 render();
 })();
