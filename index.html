@@ -137,7 +137,7 @@ const SEG=[
  {id:'vida',n:'Vida',d:'Protecção para si e para a sua família',ic:'leaf',who:'Particular',cli:'Particular'},
  {id:'viagem',n:'Viagem',d:'Viagens dentro ou fora de Angola',ic:'plane',who:'Particular ou empresa',cli:1,cobT:'Que viagem vai fazer?',cob:[['Nacional','Dentro de Angola'],['Internacional','Para fora de Angola']]}
 ];
-const FEAT=['auto','viagem','at','saude'],FCLS={auto:'f-auto',viagem:'f-viagem',saude:'f-saude',at:'f-at'};
+const FEAT=['auto','viagem','saude'],FCLS={auto:'f-auto',viagem:'f-viagem',saude:'f-saude',at:'f-at'};
 const KW={auto:'carro viatura automovel mota moto frota veiculo camiao taxi',at:'trabalho trabalhadores funcionarios acidente acidentes empregados',saude:'saude medico hospital doenca clinica colaboradores',multi:'casa habitacao fabrica armazem escritorio loja incendio edificio recheio',rc:'responsabilidade civil terceiros profissional danos patronal',caucao:'caucao garantia concurso contrato obra',vida:'vida familia filhos',viagem:'viagem viajar ferias passaporte visto avioes aviao voo estrangeiro turismo',merc:'mercadoria mercadorias carga cargas transporte transportador camiao contentor importacao exportacao frete'};
 /* Documentos: enviados como fotos ou ficheiros na conversa do WhatsApp. Dados: respondidos aqui. */
 const REQ={
@@ -155,6 +155,7 @@ const REQ={
  seguranca:{l:'Medidas de segurança',k:'chips',o:['CCTV','Combate a incêndio','Alarme','Vigilância','Nenhuma']},
  limite:{l:'Limite de indemnização pretendido',k:'kz',ph:'Ex.: 50 000 000',hint:'O valor máximo que quer ver coberto'},
  biV:{l:'BI de cada viajante',k:'doc',h:'frente e verso'},
+ print:{l:'Print',k:'doc',h:''},
  passV:{l:'Passaporte de cada viajante',k:'doc',h:'página de identificação'},
  destinoV:{l:'Destino',k:'txt'},
  ida:{l:'Data de ida',k:'date'},
@@ -181,7 +182,7 @@ function reqIds(){const g=S.seguro,c=S.cob,t=cliOf();
  if(g==='rc')return t==='Empresa'?['alvara','limite','local']:['bi'];
  if(g==='caucao')return['alvara','adjud','estrutura','financeiros'];
  if(g==='vida')return['bi'];
- if(g==='viagem')return['destinoV','ida','volta','viajantes',c==='Nacional'?'biV':'passV'];
+ if(g==='viagem')return['destinoV','ida','volta','viajantes',c==='Nacional'?'biV':'passV',...(cliOf()==='Particular'?['print']:[])];
  if(g==='merc')return['descM','estadoM','meioM','origemM','destinoM','duracaoM','valorM'];return[]}
 const dataIds=()=>reqIds().filter(id=>REQ[id].k!=='doc');
 const docIds=()=>reqIds().filter(id=>REQ[id].k==='doc');
